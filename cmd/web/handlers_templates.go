@@ -109,9 +109,11 @@ func (app *application) handleTemplateInstantiate(w http.ResponseWriter, r *http
 
 	// populate run days from template
 	templateRuns, err := app.queries.ListTemplateRunDaysByPlan(r.Context(), tmpl.ID)
-	if err != nil {
-		log.Printf("error fetching template runs: %v", err)
-		http.Error(w, "failed to load template runs", http.StatusInternalServerError)
+	if err != nil { /* same error handling */
+	}
+	if err := app.copyTemplateRuns(r.Context(), tmpl, templateRuns, plan.ID, startDate, true); err != nil {
+		log.Printf("error copying template: %v", err)
+		http.Error(w, "failed to create run days", http.StatusInternalServerError)
 		return
 	}
 

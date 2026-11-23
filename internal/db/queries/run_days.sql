@@ -56,3 +56,9 @@ SET date           = $2,
     notes          = $6
 WHERE id = $1
 RETURNING *;
+
+-- name: DeleteIncompleteRunDaysInRange : exec
+DELETE FROM run_days
+WHERE plan_id = $1
+AND completed = FALSE
+AND date BETWEEN $2 AND @3;
