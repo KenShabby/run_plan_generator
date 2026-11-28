@@ -56,6 +56,24 @@ func (q *Queries) CreateRunDay(ctx context.Context, arg CreateRunDayParams) (Run
 	return i, err
 }
 
+const deleteIncompleteRunDaysInRange = `-- name: DeleteIncompleteRunDaysInRange :exec
+DELETE FROM run_days
+WHERE plan_id = $1
+AND completed = FALSE
+AND date BETWEEN $2 AND $3
+`
+
+type DeleteIncompleteRunDaysInRangeParams struct {
+	PlanID int32       `json:"plan_id"`
+	Date   pgtype.Date `json:"date"`
+	Date_2 pgtype.Date `json:"date_2"`
+}
+
+func (q *Queries) DeleteIncompleteRunDaysInRange(ctx context.Context, arg DeleteIncompleteRunDaysInRangeParams) error {
+	_, err := q.db.Exec(ctx, deleteIncompleteRunDaysInRange, arg.PlanID, arg.Date, arg.Date_2)
+	return err
+}
+
 const deleteRunDay = `-- name: DeleteRunDay :exec
 DELETE FROM run_days WHERE id = $1
 `

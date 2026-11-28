@@ -53,6 +53,7 @@ func newServer(app *application) http.Handler {
 		app.registerRunRoutes(r)
 		app.registerTemplateRoutes(r)
 		app.registerActivityRoutes(r)
+		app.registerTemplateRoutes(r)
 	})
 
 	return r

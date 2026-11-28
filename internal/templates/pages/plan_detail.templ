@@ -40,6 +40,11 @@ templ PlanDetailContent(plan db.TrainingPlan, runs []db.RunDay) {
            style="font-size: 1.0rem; padding: 1em 1em;">
             + Add Run
         </a>
+        <a href={ templ.SafeURL(fmt.Sprintf("/plans/%d/apply", plan.ID)) }
+           role="button" class="secondary"
+           style="font-size: 1.0rem; padding: 1em 1em;">
+            Apply Template
+        </a>
     </div>
 
     <!-- Day of week headers -->

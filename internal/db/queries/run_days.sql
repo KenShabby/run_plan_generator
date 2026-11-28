@@ -57,7 +57,7 @@ SET date           = $2,
 WHERE id = $1
 RETURNING *;
 
--- name: DeleteIncompleteRunDaysInRange : exec
+-- name: DeleteIncompleteRunDaysInRange :exec
 DELETE FROM run_days
 WHERE plan_id = $1
 AND completed = FALSE

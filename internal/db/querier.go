@@ -23,6 +23,7 @@ type Querier interface {
 	CreateUser(ctx context.Context, arg CreateUserParams) (User, error)
 	DeleteActivityLog(ctx context.Context, id int32) error
 	DeleteHRZonesByProfile(ctx context.Context, profileID int32) error
+	DeleteIncompleteRunDaysInRange(ctx context.Context, arg DeleteIncompleteRunDaysInRangeParams) error
 	DeleteRunDay(ctx context.Context, id int32) error
 	DeleteRunDayIfOwner(ctx context.Context, arg DeleteRunDayIfOwnerParams) error
 	DeleteSegmentsByRun(ctx context.Context, runID int32) error

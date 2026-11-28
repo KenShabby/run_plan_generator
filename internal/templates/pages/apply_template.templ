@@ -1,0 +1,53 @@
+package pages
+
+import (
+    "fmt"
+    "github.com/KenShabby/run_plan_generator/internal/db"
+    "github.com/KenShabby/run_plan_generator/internal/templates/layouts"
+)
+
+templ ApplyTemplateContent(plan db.TrainingPlan, templates []db.TemplatePlan) {
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h1>Apply Template to { plan.Name }</h1>
+        <a href={ templ.SafeURL(fmt.Sprintf("/plans/%d", plan.ID)) } role="button" class="secondary">← Back</a>
+    </div>
+    <div style="max-width: 560px;">
+        <form method="POST" action={ templ.SafeURL(fmt.Sprintf("/plans/%d/apply", plan.ID)) } hx-boost="false">
+            @layouts.CSRFField()
+            <label>
+                Template
+                <select name="template_id" required>
+                    for _, t := range templates {
+                        <option value={ fmt.Sprintf("%d", t.ID) }
+                            if t.PlanType == plan.PlanType {
+                                selected
+                            }>
+                            { fmt.Sprintf("%s (%d wks)", t.Name, t.TotalWeeks) }
+                        </option>
+                    }
+                </select>
+            </label>
+            <fieldset>
+                <legend>Anchor the template by</legend>
+                <label><input type="radio" name="anchor" value="race" checked> Race date (last day lands exactly here)</label>
+                <label><input type="radio" name="anchor" value="start"> Start date (that week becomes Week 1)</label>
+            </fieldset>
+            <label>
+                Date
+                <input type="date" name="anchor_date" required>
+            </label>
+            <fieldset>
+                <legend>If runs already exist in that range</legend>
+                <label><input type="radio" name="mode" value="add" checked> Add alongside them</label>
+                <label><input type="radio" name="mode" value="replace"> Replace incomplete runs (completed ones are kept)</label>
+            </fieldset>
+            <button type="submit">Apply Template</button>
+        </form>
+    </div>
+}
+
+templ ApplyTemplate(plan db.TrainingPlan, templates []db.TemplatePlan, username string) {
+    @layouts.Base("Apply Template", username) {
+        @ApplyTemplateContent(plan, templates)
+    }
+}

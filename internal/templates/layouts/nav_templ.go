@@ -84,7 +84,7 @@ func Nav(username string) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "</summary><ul dir=\"rtl\"><li><a href=\"/account\">Account</a></li><li><a href=\"/activity/new\">+ Log Run</a></li><li><form method=\"POST\" action=\"/logout\" style=\"margin: 0;\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "</summary><ul dir=\"rtl\"><li><a href=\"/account\">My Account</a></li><li><a href=\"/activity/new\">+ Log Run</a></li><li><form method=\"POST\" action=\"/logout\" style=\"margin: 0;\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
