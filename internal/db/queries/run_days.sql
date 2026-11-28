@@ -61,4 +61,4 @@ RETURNING *;
 DELETE FROM run_days
 WHERE plan_id = $1
 AND completed = FALSE
-AND date BETWEEN $2 AND @3;
+AND date BETWEEN $2 AND $3;
